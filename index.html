@@ -67,8 +67,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=JetBrains+Mono:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Suwannaphum:wght@700;900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 </head>
 
 <body>
@@ -77,7 +77,7 @@
     <div class="topbar-inner">
       <button class="brand" id="brandBtn" type="button" aria-label="ទំព័រដើម">
         <span class="crest-slot crest-slot--nav">
-          <img src="assets/brand/RUPP.jpg" alt="RUPP"
+          <img src="/assets/brand/RUPP.jpg" alt="RUPP"
             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'crest-fallback',textContent:'ITE'}))">
         </span>
         <span class="brand-text">
@@ -189,12 +189,12 @@
           <div class="hero-content">
             <div class="hero-letterhead">
               <span class="crest-slot crest-slot--hero">
-                <img src="assets/brand/RUPP.jpg" alt="សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ"
+                <img src="/assets/brand/RUPP.jpg" alt="សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ"
                   onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'crest-fallback',innerHTML:'RUPP'}))">
               </span>
               <span class="hero-letterhead-divider" aria-hidden="true"></span>
               <span class="crest-slot crest-slot--hero">
-                <img src="assets/brand/ITE.jpg" alt="ដេប៉ាតឺម៉ង់វិស្វកម្មព័ត៌មានវិទ្យា (ITE)"
+                <img src="/assets/brand/ITE.jpg" alt="ដេប៉ាតឺម៉ង់វិស្វកម្មព័ត៌មានវិទ្យា (ITE)"
                   onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'crest-fallback',textContent:'ITE'}))">
               </span>
             </div>
@@ -482,6 +482,34 @@
   </main>
 
   <!-- ============================================================
+     VIEW 4 — 404 NOT FOUND FALLBACK
+     ============================================================ -->
+  <main class="view" data-view="not-found" hidden>
+    <div class="wrap about-us-wrap">
+      <section class="about-hero" style="margin-top:24px;">
+        <div class="about-hero-glow" aria-hidden="true"></div>
+        <div class="about-hero-content">
+          <span class="hero-tag" style="margin-bottom:14px;">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Error 404 · Page Not Found
+          </span>
+          <h2>រកមិនឃើញទំព័រនេះទេ (404)</h2>
+          <p>អាសយដ្ឋាន <code class="mono" id="notFoundPath"></code> មិនមាននៅក្នុងប្រព័ន្ធទេ។ សូមត្រឡប់ទៅទំព័រដើម ឬចូលទៅកាន់កម្មវិធីដោះស្រាយ។</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-goto-cover>
+              <span>ត្រឡប់ទៅទំព័រដើម</span>
+            </button>
+            <button class="btn btn-lg" type="button" data-goto-solver>
+              <span>ចូលទៅដោះស្រាយ</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <footer>ការអនុវត្តនៃសមីការលីនេអ៊ែរ និងវិធីសាស្ត្រ Least Square · © 2026 Group 5 · A3 · ITE</footer>
+    </div>
+  </main>
+
+  <!-- ============================================================
      ABOUT MODAL
      ============================================================ -->
   <div class="modal-backdrop" id="aboutModal" hidden>
@@ -534,8 +562,8 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
-  <script src="script.js"></script>
+  <script src="/app.js"></script>
+  <script src="/script.js"></script>
 </body>
 
 </html>

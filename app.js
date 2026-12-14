@@ -4,18 +4,139 @@
    TEAM ROSTER — Group 5 · A3 · ITE
    ============================================================ */
 const TEAM = [
-  { name: "NUT CHAMROEUN",      role: "Developer",         category: "dev",    photo: "assets/members/ROEUN.jpg" },
-  { name: "PHANG PANHA",        role: "Support Developer", category: "dev",    photo: "assets/members/NHA.jpg" },
-  { name: "NOU CHEASAMNANG",    role: "Quality Assurance", category: "qa",     photo: "assets/members/NANG.jpg" },
-  { name: "TRY KIMHORNG",       role: "Member",            category: "member", photo: "assets/members/HORNG.png" },
-  { name: "NETH MONGKOLREAKSA", role: "Member",            category: "member", photo: "assets/members/RAKSA1.png" },
-  { name: "NY KIMKHEANG",       role: "Member",            category: "member", photo: "assets/members/KHEANG.png" },
-  { name: "NORN SOTHEARITH",    role: "Member",            category: "member", photo: "assets/members/RITH.jpg" },
-  { name: "PHAN LEAKHENA",      role: "Member",            category: "member", photo: "assets/members/leakhena.png" }
+  { name: "NUT CHAMROEUN",      role: "Developer",         category: "dev",    photo: "/assets/members/ROEUN.jpg" },
+  { name: "PHANG PANHA",        role: "Support Developer", category: "dev",    photo: "/assets/members/NHA.jpg" },
+  { name: "NOU CHEASAMNANG",    role: "Quality Assurance", category: "qa",     photo: "/assets/members/NANG.jpg" },
+  { name: "TRY KIMHORNG",       role: "Member",            category: "member", photo: "/assets/members/HORNG.png" },
+  { name: "NETH MONGKOLREAKSA", role: "Member",            category: "member", photo: "/assets/members/RAKSA1.png" },
+  { name: "NY KIMKHEANG",       role: "Member",            category: "member", photo: "/assets/members/KHEANG.png" },
+  { name: "NORN SOTHEARITH",    role: "Member",            category: "member", photo: "/assets/members/RITH.jpg" },
+  { name: "PHAN LEAKHENA",      role: "Member",            category: "member", photo: "/assets/members/leakhena.png" }
 ];
 
+/* ============================================================
+   URL ROUTER CONFIGURATION (History API)
+   ============================================================ */
+const SITE_ORIGIN = "https://math.chamroeun.site";
+
+const ROUTES = {
+  "/": {
+    view: "cover",
+    nav: "cover",
+    title: "Linear System Solver"
+  },
+  "/solver": {
+    view: "solver",
+    nav: "solver",
+    title: "ដោះស្រាយ — Linear System Solver"
+  },
+  "/about": {
+    view: "about-us",
+    nav: "about-us",
+    roleFilter: "all",
+    title: "អំពីពួកយើង — Linear System Solver"
+  },
+  "/developers": {
+    view: "about-us",
+    nav: "about-us",
+    roleFilter: "dev",
+    title: "Developers — Linear System Solver"
+  },
+  "/quality-assurance": {
+    view: "about-us",
+    nav: "about-us",
+    roleFilter: "qa",
+    title: "Quality Assurance — Linear System Solver"
+  },
+  "/members": {
+    view: "about-us",
+    nav: "about-us",
+    roleFilter: "member",
+    title: "Members — Linear System Solver"
+  }
+};
+
+const ROLE_FILTER_TO_PATH = {
+  all: "/about",
+  dev: "/developers",
+  qa: "/quality-assurance",
+  member: "/members"
+};
+
+let ACTIVE_VIEW = "cover";
 let ACTIVE_ROLE_FILTER = "all";
 
+function normalizePath(pathname) {
+  if (!pathname || pathname === "/index.html") return "/";
+  const trimmed = pathname.replace(/\/+$/, "");
+  return trimmed === "" ? "/" : trimmed.toLowerCase();
+}
+
+function canUseHistoryAPI() {
+  return typeof window.history !== "undefined" &&
+         typeof window.history.pushState === "function" &&
+         window.location.protocol !== "file:";
+}
+
+function updateCanonical(path) {
+  const link = document.querySelector('link[rel="canonical"]');
+  if (link) {
+    link.href = path === "/" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path}`;
+  }
+}
+
+function setRoleFilterUI(filter) {
+  ACTIVE_ROLE_FILTER = filter;
+  document.querySelectorAll("[data-role-filter]").forEach(btn => {
+    btn.classList.toggle("is-active", btn.dataset.roleFilter === filter);
+  });
+  renderTeam(filter);
+}
+
+function renderRoute(rawPath, { scroll = true } = {}) {
+  const path = normalizePath(rawPath);
+  const route = ROUTES[path];
+
+  // Close any open modals when route changes
+  closeAbout(false);
+  closePhotoLightbox();
+
+  if (!route) {
+    const pathEl = document.getElementById("notFoundPath");
+    if (pathEl) pathEl.textContent = rawPath || "/";
+    document.title = "404 — រកមិនឃើញទំព័រនេះទេ | Linear System Solver";
+    showView("not-found", { navKey: null, scroll });
+    return;
+  }
+
+  document.title = route.title;
+  updateCanonical(path);
+
+  if (route.view === "about-us" && route.roleFilter) {
+    setRoleFilterUI(route.roleFilter);
+  }
+
+  showView(route.view, { navKey: route.nav, scroll });
+}
+
+function navigate(path, { replace = false, scroll = true } = {}) {
+  const normalized = normalizePath(path);
+  const current = normalizePath(window.location.pathname);
+
+  if (canUseHistoryAPI() && normalized !== current) {
+    if (replace) {
+      window.history.replaceState({ path: normalized }, "", normalized);
+    } else {
+      window.history.pushState({ path: normalized }, "", normalized);
+    }
+  }
+
+  renderRoute(normalized, { scroll });
+}
+
+/* ============================================================
+   TEAM GALLERY RENDERING
+   ============================================================ */
 function toKhmerDigits(num) {
   const digits = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
   return String(num).split('').map(d => digits[Number(d)] ?? d).join('');
@@ -25,7 +146,7 @@ function renderHomeAvatarStack() {
   const stack = document.getElementById("homeAvatarStack");
   if (!stack) return;
   stack.innerHTML = TEAM.slice(0, 6).map(m =>
-    `<img src="${m.photo}" alt="${m.name}" loading="lazy" onerror="this.src='assets/members/placeholder.svg'">`
+    `<img src="${m.photo}" alt="${m.name}" loading="lazy" onerror="this.src='/assets/members/placeholder.svg'">`
   ).join("");
 }
 
@@ -54,7 +175,7 @@ function renderTeam(filter = ACTIVE_ROLE_FILTER) {
     <article class="photo-card reveal" style="--delay:${delay}ms" tabindex="0" role="button"
              aria-label="មើលរូបភាព ${m.name}"
              data-photo="${m.photo}" data-name="${m.name}" data-role="${m.role}" data-code="${m.code}">
-      <img src="${m.photo}" alt="${m.name}" loading="lazy" onerror="this.src='assets/members/placeholder.svg'">
+      <img src="${m.photo}" alt="${m.name}" loading="lazy" onerror="this.src='/assets/members/placeholder.svg'">
       <span class="photo-zoom-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
       </span>
@@ -108,7 +229,7 @@ function openPhotoLightbox({ photo, name, role, code }) {
 
 function closePhotoLightbox() {
   const modal = document.getElementById("photoModal");
-  if (!modal) return;
+  if (!modal || modal.hidden) return;
   modal.hidden = true;
   document.body.style.overflow = "";
 }
@@ -141,14 +262,15 @@ function initScrollReveals() {
 /* ============================================================
    NAV BAR MOTION — Sliding Indicator, Ripple & Topbar Sweep
    ============================================================ */
-let ACTIVE_VIEW = "cover";
-
 function updateNavIndicator(targetNavKey = ACTIVE_VIEW) {
   const nav = document.getElementById("topNav");
   const indicator = document.getElementById("navIndicator");
   if (!nav || !indicator) return;
 
-  const activePill = nav.querySelector(`.nav-pill[data-nav="${targetNavKey}"]`);
+  const activePill = targetNavKey
+    ? nav.querySelector(`.nav-pill[data-nav="${targetNavKey}"]`)
+    : null;
+
   if (!activePill) {
     indicator.classList.remove("is-visible");
     return;
@@ -166,13 +288,11 @@ function updateNavIndicator(targetNavKey = ACTIVE_VIEW) {
 function triggerNavFeedback(btn, event) {
   if (!btn) return;
 
-  // Icon micro-bounce
   btn.classList.remove("is-clicking");
   void btn.offsetWidth;
   btn.classList.add("is-clicking");
   setTimeout(() => btn.classList.remove("is-clicking"), 440);
 
-  // Tactile click ripple
   const rect = btn.getBoundingClientRect();
   const size = Math.max(rect.width, rect.height);
   const ripple = document.createElement("span");
@@ -198,9 +318,9 @@ function triggerTopbarSweep() {
 }
 
 /* ============================================================
-   VIEW SWITCHING — cover <-> solver <-> about-us
+   VIEW SWITCHING — cover <-> solver <-> about-us <-> not-found
    ============================================================ */
-function showView(name) {
+function showView(name, { navKey = name, scroll = true } = {}) {
   const changed = ACTIVE_VIEW !== name;
   ACTIVE_VIEW = name;
 
@@ -208,13 +328,15 @@ function showView(name) {
     v.hidden = v.dataset.view !== name;
   });
   document.querySelectorAll("[data-nav]").forEach(btn => {
-    btn.classList.toggle("is-active", btn.dataset.nav === name);
+    btn.classList.toggle("is-active", navKey !== null && btn.dataset.nav === navKey);
   });
 
-  updateNavIndicator(name);
+  updateNavIndicator(navKey);
   if (changed) triggerTopbarSweep();
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (scroll) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
   if (name === "cover" || name === "about-us") {
     initScrollReveals();
   }
@@ -234,15 +356,18 @@ function openAbout() {
   updateNavIndicator("about-modal");
 }
 
-function closeAbout() {
+function closeAbout(restoreNav = true) {
   const modal = document.getElementById("aboutModal");
   if (!modal || modal.hidden) return;
   modal.hidden = true;
   document.body.style.overflow = "";
-  document.querySelectorAll("[data-nav]").forEach(btn => {
-    btn.classList.toggle("is-active", btn.dataset.nav === ACTIVE_VIEW);
-  });
-  updateNavIndicator(ACTIVE_VIEW);
+  if (restoreNav) {
+    const navKey = ACTIVE_VIEW === "not-found" ? null : ACTIVE_VIEW;
+    document.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.classList.toggle("is-active", navKey !== null && btn.dataset.nav === navKey);
+    });
+    updateNavIndicator(navKey);
+  }
 }
 
 /* ============================================================
@@ -270,50 +395,58 @@ function toggleTheme() {
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   renderHomeAvatarStack();
-  renderTeam("all");
-  initScrollReveals();
 
-  // Attach tactile ripple + icon bounce to all topbar menu buttons
+  // Render initial route from current browser URL (fallback to "/" on file://)
+  const initialPath = window.location.protocol === "file:" ? "/" : window.location.pathname;
+  renderRoute(initialPath, { scroll: false });
+
+  // Handle Browser Back / Forward buttons
+  window.addEventListener("popstate", () => {
+    renderRoute(window.location.pathname, { scroll: false });
+  });
+
+  // Attach tactile ripple + icon bounce to topbar menu buttons
   document.querySelectorAll(".nav-pill, .btn-about-us").forEach(btn => {
     btn.addEventListener("click", (e) => triggerNavFeedback(btn, e));
   });
 
   // Align sliding indicator on load, font load, and resize
-  requestAnimationFrame(() => updateNavIndicator(ACTIVE_VIEW));
+  const syncIndicator = () => {
+    const navKey = ACTIVE_VIEW === "not-found" ? null : ACTIVE_VIEW;
+    updateNavIndicator(navKey);
+  };
+  requestAnimationFrame(syncIndicator);
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => updateNavIndicator(ACTIVE_VIEW));
+    document.fonts.ready.then(syncIndicator);
   }
-  window.addEventListener("resize", () => updateNavIndicator(ACTIVE_VIEW));
+  window.addEventListener("resize", syncIndicator);
 
   document.getElementById("themeToggle").addEventListener("click", toggleTheme);
-  document.getElementById("brandBtn").addEventListener("click", () => showView("cover"));
+  document.getElementById("brandBtn").addEventListener("click", () => navigate("/"));
 
-  document.querySelectorAll("[data-goto-solver]").forEach(btn =>
-    btn.addEventListener("click", () => showView("solver"))
-  );
   document.querySelectorAll("[data-goto-cover]").forEach(btn =>
-    btn.addEventListener("click", () => showView("cover"))
+    btn.addEventListener("click", () => navigate("/"))
+  );
+  document.querySelectorAll("[data-goto-solver]").forEach(btn =>
+    btn.addEventListener("click", () => navigate("/solver"))
   );
   document.querySelectorAll("[data-goto-about-us]").forEach(btn =>
-    btn.addEventListener("click", () => showView("about-us"))
+    btn.addEventListener("click", () => navigate("/about"))
   );
 
-  // Role filter pills on About Us page
+  // Role filter pills on About Us page -> update URL cleanly via History API
   document.querySelectorAll("[data-role-filter]").forEach(btn => {
     btn.addEventListener("click", () => {
-      ACTIVE_ROLE_FILTER = btn.dataset.roleFilter;
-      document.querySelectorAll("[data-role-filter]").forEach(b =>
-        b.classList.toggle("is-active", b.dataset.roleFilter === ACTIVE_ROLE_FILTER)
-      );
-      renderTeam(ACTIVE_ROLE_FILTER);
+      const targetPath = ROLE_FILTER_TO_PATH[btn.dataset.roleFilter] || "/about";
+      navigate(targetPath, { scroll: false });
     });
   });
 
-  // Concept cards: jump to solver, load preset, and auto-solve
+  // Concept cards: navigate to /solver, load preset, and auto-solve
   document.querySelectorAll("[data-try-preset]").forEach(btn => {
     btn.addEventListener("click", () => {
       const presetKey = btn.dataset.tryPreset;
-      showView("solver");
+      navigate("/solver");
       if (window.LinearSolver) {
         window.LinearSolver.loadPreset(presetKey);
         window.LinearSolver.solve();
@@ -325,9 +458,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-open-about]").forEach(btn =>
     btn.addEventListener("click", openAbout)
   );
-  document.getElementById("aboutClose").addEventListener("click", closeAbout);
+  document.getElementById("aboutClose").addEventListener("click", () => closeAbout(true));
   document.getElementById("aboutModal").addEventListener("click", (e) => {
-    if (e.target.id === "aboutModal") closeAbout();
+    if (e.target.id === "aboutModal") closeAbout(true);
   });
 
   // Photo Lightbox modal
@@ -338,7 +471,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      closeAbout();
+      closeAbout(true);
       closePhotoLightbox();
     }
   });
