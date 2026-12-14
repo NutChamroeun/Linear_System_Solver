@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="កម្មវិធីដោះស្រាយប្រព័ន្ធសមីការលីនេអ៊ែរតាម Gauss-Jordan (RREF) និង Least Squares ដោយបង្ហាញជំហានលម្អិត — Group 5 · A3 · ITE">
+  <title>Linear System Solver Group 5 · A3 · ITE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=JetBrains+Mono:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Suwannaphum:wght@700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+</head>
+
+<body>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <button class="brand" id="brandBtn" type="button" aria-label="ទំព័រដើម">
+        <span class="crest-slot crest-slot--nav">
+          <img src="assets/brand/RUPP.jpg" alt="RUPP"
+            onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'crest-fallback',textContent:'ITE'}))">
+        </span>
+        <span class="brand-text">
+          <span class="b1">Linear System Solver</span>
+          <span class="b2">Group 5 · A3 · ITE</span>
+        </span>
+      </button>
+
+      <nav class="top-nav" id="topNav" aria-label="ម៉ឺនុយមេ">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <button class="nav-pill is-active" type="button" data-nav="cover" data-goto-cover>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span>ទំព័រដើម</span>
+        </button>
+        <button class="nav-pill" type="button" data-nav="solver" data-goto-solver>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <line x1="9" y1="3" x2="9" y2="21" />
+            <line x1="15" y1="3" x2="15" y2="21" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+            <line x1="3" y1="15" x2="21" y2="15" />
+          </svg>
+          <span>ដោះស្រាយ</span>
+        </button>
+        <button class="nav-pill" type="button" data-nav="about-modal" data-open-about>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>អំពីគម្រោង</span>
+        </button>
+        <button class="nav-pill" type="button" data-nav="about-us" data-goto-about-us>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>អំពីពួកយើង</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="theme-toggle btn" id="themeToggle" type="button" aria-label="ប្តូរម៉ូដពន្លឺ / ងងឹត"
+          title="Toggle light / dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="topbar-progress" id="topbarProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- ============================================================
+     VIEW 1 — COVER / EDUCATIONAL LANDING
+     ============================================================ -->
+  <main class="view" data-view="cover">
+    <div class="wrap">
+
+      <section class="hero">
+        <div class="hero-stage">
+          <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
+          <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
+
+          <div class="hero-vectors" aria-hidden="true">
+            <svg viewBox="0 0 900 380" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <marker id="arrowPrimary" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto">
+                  <path class="vec-arrow" d="M0,0 L0,7 L7,3.5 z" />
+                </marker>
+                <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto">
+                  <path class="vec-arrow-teal" d="M0,0 L0,7 L7,3.5 z" />
+                </marker>
+              </defs>
+              <!-- Coordinate axes -->
+              <line class="axis" x1="50" y1="310" x2="850" y2="310" />
+              <line class="axis" x1="120" y1="24" x2="120" y2="355" />
+              <!-- Projection dashed line -->
+              <line class="vec-proj" x1="570" y1="92" x2="660" y2="220" />
+              <!-- Vectors -->
+              <path class="vec" d="M120 310 L570 92" marker-end="url(#arrowPrimary)" />
+              <path class="vec2" d="M120 310 L660 220" marker-end="url(#arrowTeal)" />
+              <!-- Floating nodes -->
+              <circle class="vec-dot vec-dot--1" cx="570" cy="92" r="5" />
+              <circle class="vec-dot vec-dot--2" cx="660" cy="220" r="5" />
+              <circle class="vec-dot vec-dot--origin" cx="120" cy="310" r="4" />
+              <!-- Floating math glyphs -->
+              <text class="svg-label" x="582" y="84">Ax = b</text>
+              <text class="svg-label svg-label--teal" x="674" y="226">AᵀAx̂ = Aᵀb</text>
+            </svg>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-letterhead">
+              <span class="crest-slot crest-slot--hero">
+                <img src="assets/brand/RUPP.jpg" alt="សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ"
+                  onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'crest-fallback',innerHTML:'RUPP'}))">
+              </span>
+              <span class="hero-letterhead-divider" aria-hidden="true"></span>
+              <span class="crest-slot crest-slot--hero">
+                <img src="assets/brand/ITE.jpg" alt="ដេប៉ាតឺម៉ង់វិស្វកម្មព័ត៌មានវិទ្យា (ITE)"
+                  onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'crest-fallback',textContent:'ITE'}))">
+              </span>
+            </div>
+
+            <span class="hero-tag">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Linear Algebra · Interactive Learning Studio
+            </span>
+
+            <h1 class="hero-title">
+              <span class="hero-title-line">ដោះស្រាយប្រព័ន្ធ</span>
+              <span class="hero-title-line hero-title-accent">សមីការលីនេអ៊ែរ</span>
+            </h1>
+
+            <p class="hero-sub">
+              បញ្ចូលម៉ាទ្រីស <strong>A</strong> និងវ៉ិចទ័រ <strong>b</strong> ប្រព័ន្ធនឹងវិភាគដោយស្វ័យប្រវត្តិតាម
+              <strong>Gauss Jordan (RREF)</strong> ជាមួយលេខប្រភាគពិតប្រាកដ (Exact Fractions) កំណត់ប្រភេទចម្លើយ
+              និងបង្ហាញជំហានគណនាលម្អិតសម្រាប់ការសិក្សា។
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" type="button" data-goto-solver>
+                <span>ចាប់ផ្តើមដោះស្រាយ</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="hero-meta">
+              <div class="meta-pill">
+                <span class="meta-k">Team</span>
+                <span class="meta-v">GROUP 5</span>
+              </div>
+              <div class="meta-pill">
+                <span class="meta-k">Class</span>
+                <span class="meta-v">A3 · ITE</span>
+              </div>
+              <div class="meta-pill">
+                <span class="meta-k">Members</span>
+                <span class="meta-v" id="heroMemberCount">8</span>
+              </div>
+              <div class="meta-pill">
+                <span class="meta-k">Engine</span>
+                <span class="meta-v">Exact RREF + LS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATIONAL CONCEPTS SECTION -->
+      <section class="section" id="concepts">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Educational Guide · Linear Systems</span>
+          <h2>ករណីទាំង ៣ នៃប្រព័ន្ធសមីការលីនេអ៊ែរ <span class="nowrap">Ax = b</span></h2>
+          <p>ស្វែងយល់ពីលក្ខខណ្ឌ Rank និងសាកល្បងឧទាហរណ៍ផ្ទាល់ដោយចុចលើកាតនីមួយៗ។</p>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-card concept-card--good reveal" style="--delay: 0ms">
+            <div class="concept-top">
+              <span class="concept-badge concept-badge--good">Case 01 · Unique</span>
+              <span class="concept-formula mono">rank(A) = n</span>
+            </div>
+            <h3>ចម្លើយតែមួយ (Unique Solution)</h3>
+            <p>គ្រប់ជួរឈរនៃម៉ាទ្រីស A សុទ្ធតែមាន Pivot និងគ្មានជួរដេកទម្រង់ 0 = c (c ≠ 0)។
+              ប្រព័ន្ធមានចំណុចប្រសព្វតែមួយគត់។</p>
+            <button class="concept-cta" type="button" data-try-preset="1">
+              <span>សាកល្បងឧទាហរណ៍ 3×3</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="concept-card concept-card--warn reveal" style="--delay: 90ms">
+            <div class="concept-top">
+              <span class="concept-badge concept-badge--warn">Case 02 · Infinite</span>
+              <span class="concept-formula mono">rank(A) &lt; n</span>
+            </div>
+            <h3>ចម្លើយច្រើនមិនកំណត់ (Infinite)</h3>
+            <p>ប្រព័ន្ធ Consistent ប៉ុន្តែមានអថេរសេរី (Free Variables) ស្មើ n − rank(A)។
+              ចម្លើយត្រូវបានសរសេរជាទម្រង់ប៉ារ៉ាម៉ែត្រ។</p>
+            <button class="concept-cta" type="button" data-try-preset="2">
+              <span>សាកល្បងឧទាហរណ៍ 3×5</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="concept-card concept-card--bad reveal" style="--delay: 180ms">
+            <div class="concept-top">
+              <span class="concept-badge concept-badge--bad">Case 03 · Least Squares</span>
+              <span class="concept-formula mono">AᵀAx̂ = Aᵀb</span>
+            </div>
+            <h3>គ្មានចម្លើយពិត → Least Squares</h3>
+            <p>នៅពេល RREF បង្ហាញជួរដេកមិនស៊ីសង្វាក់ (0 = c) ប្រព័ន្ធនឹងស្វែងរកចម្លើយប៉ាន់ស្មានល្អបំផុតដែលធ្វើឲ្យ ‖b −
+              Ax‖² តូចបំផុត។</p>
+            <button class="concept-cta" type="button" data-try-preset="3">
+              <span>សាកល្បងឧទាហរណ៍ 4×3</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- COMPACT TEAM TEASER BANNER (links to About Us) -->
+      <section class="section section--compact">
+        <div class="team-teaser reveal">
+          <div class="team-teaser-left">
+            <div class="avatar-stack" id="homeAvatarStack" aria-hidden="true"></div>
+            <div>
+              <span class="section-eyebrow" style="margin-bottom:2px;">Group 5 · Class A3 · ITE</span>
+              <h3>ស្គាល់សមាជិកក្រុមទាំង <span id="teaserMemberCount">៨</span> រូប</h3>
+              <p>ចូលមើលរូបភាព និងតួនាទីរបស់ក្រុមអភិវឌ្ឍន៍នៅក្នុងទំព័រ អំពីពួកយើង។</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="button" data-goto-about-us>
+            <span>មើលអំពីពួកយើង</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <footer>ការអនុវត្តនៃសមីការលីនេអ៊ែរ និងវិធីសាស្ត្រ Least Square · © 2026 Group 5 · A3 · ITE</footer>
+  </main>
+
+  <!-- ============================================================
+     VIEW 3 — ABOUT US (REDESIGNED GROUP PHOTO GALLERY)
+     ============================================================ -->
+  <main class="view" data-view="about-us" hidden>
+    <div class="wrap about-us-wrap">
+
+      <div class="solver-header">
+        <button class="btn btn-sm btn-ghost" type="button" data-goto-cover>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span>ត្រឡប់ទៅទំព័រដើម</span>
+        </button>
+        <div class="solver-title-group">
+          <h1>អំពីពួកយើង ក្រុមទី ៥</h1>
+          <p>Royal University of Phnom Penh · Department of ITE · Class A3</p>
+        </div>
+      </div>
+
+      <section class="about-hero">
+        <div class="about-hero-glow" aria-hidden="true"></div>
+        <div class="about-hero-content">
+          <span class="hero-tag" style="margin-bottom:14px;">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="teamEyebrow">Developers · 8 Members</span>
+          </span>
+          <h2>សមាជិកក្រុម: GROUP 5 · A3 · ITE</h2>
+          <p id="teamSubtitle">អ្នកអភិវឌ្ឍន៍ទាំង ៨ រូបនៃប្រព័ន្ធដោះស្រាយសមីការលីនេអ៊ែរ និងវិធីសាស្ត្រ Least Squares។</p>
+          <div class="role-filters" id="roleFilters" role="group" aria-label="ច្រោះតាមតួនាទី">
+            <button class="filter-pill is-active" type="button" data-role-filter="all">ទាំងអស់</button>
+            <button class="filter-pill" type="button" data-role-filter="dev">Developers</button>
+            <button class="filter-pill" type="button" data-role-filter="qa">Quality Assurance</button>
+            <button class="filter-pill" type="button" data-role-filter="member">Members</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section">
+        <div class="team-gallery" id="teamGrid"><!-- rendered by app.js from the TEAM array --></div>
+      </section>
+
+      <footer>ការអនុវត្តនៃសមីការលីនេអ៊ែរ និងវិធីសាស្ត្រ Least Square · © 2026 Group 5 · A3 · ITE</footer>
+    </div>
+  </main>
+
+  <!-- ============================================================
+     VIEW 2 — SOLVER WORKSPACE
+     ============================================================ -->
+  <main class="view" data-view="solver" hidden>
+    <div class="wrap solver-wrap">
+
+      <div class="solver-header">
+        <button class="btn btn-sm btn-ghost" type="button" data-goto-cover>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span>ត្រឡប់ទៅទំព័រដើម</span>
+        </button>
+        <div class="solver-title-group">
+          <h1>កម្មវិធីដោះស្រាយ&#8203;ប្រព័ន្ធ&#8203;សមីការលីនេអ៊ែរ</h1>
+          <p>Gauss Jordan Elimination (RREF) · Partial Pivoting · Least Squares</p>
+        </div>
+      </div>
+
+      <!-- INPUT STUDIO CARD -->
+      <section class="page" aria-labelledby="inputCardHeading">
+        <div class="page-head">
+          <h2 id="inputCardHeading">បញ្ចូលទិន្នន័យម៉ាទ្រីស [A | b]</h2>
+          <div class="format-switch" role="group" aria-label="ទម្រង់បង្ហាញលេខ">
+            <button class="fmt-btn is-active" type="button" data-format="fraction" id="fmtFractionBtn">ប្រភាគ
+              (Exact)</button>
+            <button class="fmt-btn" type="button" data-format="decimal" id="fmtDecimalBtn">ទសភាគ (Dec)</button>
+          </div>
+        </div>
+
+        <div class="presets-bar">
+          <span class="presets-label">ឧទាហរណ៍គំរូ៖</span>
+          <div class="presets">
+            <button class="chip is-active" type="button" data-preset="1">ផ្នែកទី១ — 3×3 (ចម្លើយតែមួយ)</button>
+            <button class="chip" type="button" data-preset="2">ផ្នែកទី២ — 3×5 (ចម្លើយច្រើន)</button>
+            <button class="chip" type="button" data-preset="3">ផ្នែកទី៣ — 4×3 (Least Square)</button>
+            <button class="chip chip--tool" type="button" data-preset="random">🎲 ចៃដន្យ</button>
+            <button class="chip chip--danger" type="button" data-preset="clear">សម្អាត</button>
+          </div>
+        </div>
+
+        <div class="dims-toolbar">
+          <div class="dim-control">
+            <label for="rows">ចំនួនសមីការ (m)</label>
+            <div class="stepper">
+              <button class="step-btn" type="button" data-step="rows" data-delta="-1"
+                aria-label="បន្ថយចំនួនសមីការ">−</button>
+              <input type="number" id="rows" min="1" max="8" value="3" inputmode="numeric">
+              <button class="step-btn" type="button" data-step="rows" data-delta="1"
+                aria-label="បន្ថែមចំនួនសមីការ">+</button>
+            </div>
+          </div>
+
+          <div class="dim-control">
+            <label for="cols">ចំនួនអថេរ (n)</label>
+            <div class="stepper">
+              <button class="step-btn" type="button" data-step="cols" data-delta="-1"
+                aria-label="បន្ថយចំនួនអថេរ">−</button>
+              <input type="number" id="cols" min="1" max="8" value="3" inputmode="numeric">
+              <button class="step-btn" type="button" data-step="cols" data-delta="1"
+                aria-label="បន្ថែមចំនួនអថេរ">+</button>
+            </div>
+          </div>
+
+          <p class="input-hint">គន្លឹះ៖ អាចវាយលេខគត់ ទសភាគ ឬប្រភាគ (ឧ. <code>0.5</code>, <code>-3</code>,
+            <code>1/2</code>)
+          </p>
+        </div>
+
+        <div class="matrix-stage">
+          <div class="matrix-row" id="matrixArea"></div>
+        </div>
+
+        <details class="eq-preview-box" open>
+          <summary>មើលប្រព័ន្ធសមីការជាទម្រង់ពិជគណិត (Live Equations Preview)</summary>
+          <div class="eq-preview-list mono" id="equationPreview"></div>
+        </details>
+
+        <div class="input-error" id="inputError" hidden role="alert"></div>
+
+        <div class="solve-actions">
+          <button class="solve-btn" id="solveBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span>គណនាចម្លើយ</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RESULT STUDIO CARD -->
+      <section class="page result-page" id="resultCard" style="display:none;" aria-labelledby="resultCardHeading">
+        <div class="page-head">
+          <h2 id="resultCardHeading">លទ្ធផល និងការវិភាគ</h2>
+          <span class="result-badge-mode mono" id="resultModeLabel">EXACT RATIONAL</span>
+        </div>
+        <div id="resultBody"></div>
+      </section>
+
+      <footer>ការអនុវត្តនៃសមីការលីនេអ៊ែរ និងវិធីសាស្ត្រ Least Square · © 2026 Group 5 · A3 · ITE</footer>
+    </div>
+  </main>
+
+  <!-- ============================================================
+     ABOUT MODAL
+     ============================================================ -->
+  <div class="modal-backdrop" id="aboutModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <button class="btn btn-ghost btn-sm modal-close" id="aboutClose" type="button" aria-label="បិទ">✕</button>
+      <span class="eyebrow-sm">About this project</span>
+      <h3 id="aboutTitle">គោលបំណងគម្រោង</h3>
+      <p>
+        គម្រោងនេះជាកម្មវិធីគេហទំព័រអប់រំសម្រាប់ដោះស្រាយប្រព័ន្ធសមីការលីនេអ៊ែរ (<strong>Ax = b</strong>) ដោយស្វ័យប្រវត្តិ
+        តាមរយៈវិធីសាស្ត្រ <strong>Gauss Jordan Elimination (RREF)</strong> ដោយប្រើ <strong>Partial Pivoting</strong>
+        និងការគណនាប្រភាគពិតប្រាកដ (Exact Rational Arithmetic) ដើម្បីកាត់បន្ថយកំហុសលេខទសភាគ។
+      </p>
+      <ul>
+        <li><strong>ចម្លើយតែមួយ (Unique Solution)</strong>៖ នៅពេល rank(A) = rank([A|b]) = n ព្រមទាំងផ្ទៀងផ្ទាត់ Ax = b។
+        </li>
+        <li><strong>ចម្លើយច្រើនមិនកំណត់ (Infinite Solutions)</strong>៖ បង្ហាញចំនួនអថេរសេរី
+          និងទម្រង់សមីការប៉ារ៉ាម៉ែត្រច្បាស់លាស់។</li>
+        <li><strong>វិធីសាស្ត្រ Least Squares</strong>៖ នៅពេលប្រព័ន្ធគ្មានចម្លើយពិត កម្មវិធីនឹងដោះស្រាយ Normal Equation
+          <code>AᵀAx̂ = Aᵀb</code> (រួមទាំងករណី AᵀA Singular) និងបង្ហាញ SSE, Residual Norm និងតារាង Residual។
+        </li>
+      </ul>
+      <p>
+        រាល់ជំហាននៃ Row Reduction ត្រូវបានរចនាឡើងជា <strong>Interactive Step Explorer</strong> ដើម្បីឲ្យនិស្សិតអាចតាមដាន
+        ម្តងមួយជំហាន ឬមើលទាំងអស់ ព្រមទាំងមានការពន្យល់ពីមូលហេតុនៃប្រមាណវិធីនីមួយៗ។
+      </p>
+      <div class="about-tags">
+        <span class="about-tag">Gauss Jordan RREF</span>
+        <span class="about-tag">Partial Pivoting</span>
+        <span class="about-tag">Exact Fractions</span>
+        <span class="about-tag">Least Squares</span>
+        <span class="about-tag">Linear Algebra</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PHOTO LIGHTBOX MODAL (for viewing group member photos)
+     ============================================================ -->
+  <div class="modal-backdrop" id="photoModal" hidden>
+    <div class="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxName">
+      <button class="btn btn-ghost btn-sm lightbox-close" id="photoClose" type="button" aria-label="បិទ">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="">
+      </div>
+      <div class="lightbox-meta">
+        <span class="lightbox-code mono" id="lightboxCode">GR5-01</span>
+        <h3 id="lightboxName"></h3>
+        <span class="lightbox-role" id="lightboxRole"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
