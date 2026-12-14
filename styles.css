@@ -899,6 +899,47 @@ html[data-theme="dark"] .theme-toggle .i-sun { display: block; }
   padding-bottom: 24px;
 }
 
+.about-plan-card {
+  margin-bottom: 24px;
+}
+.about-plan-lead,
+.about-plan-note {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+.about-plan-lead strong,
+.about-plan-note strong,
+.about-plan-list strong {
+  color: var(--ink);
+}
+.about-plan-list {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.about-plan-list li {
+  margin-bottom: 6px;
+}
+.about-plan-list code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--primary);
+}
+.about-plan-card .about-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
 .about-hero {
   position: relative;
   background: var(--surface);

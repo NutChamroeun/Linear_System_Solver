@@ -4,14 +4,14 @@
    TEAM ROSTER — Group 5 · A3 · ITE
    ============================================================ */
 const TEAM = [
-  { name: "NUT CHAMROEUN",      role: "Developer",         category: "dev",    photo: "/assets/members/ROEUN.jpg" },
-  { name: "PHANG PANHA",        role: "Support Developer", category: "dev",    photo: "/assets/members/NHA.jpg" },
-  { name: "NOU CHEASAMNANG",    role: "Quality Assurance", category: "qa",     photo: "/assets/members/NANG.jpg" },
-  { name: "TRY KIMHORNG",       role: "Member",            category: "member", photo: "/assets/members/HORNG.png" },
-  { name: "NETH MONGKOLREAKSA", role: "Member",            category: "member", photo: "/assets/members/RAKSA1.png" },
-  { name: "NY KIMKHEANG",       role: "Member",            category: "member", photo: "/assets/members/KHEANG.png" },
-  { name: "NORN SOTHEARITH",    role: "Member",            category: "member", photo: "/assets/members/RITH.jpg" },
-  { name: "PHAN LEAKHENA",      role: "Member",            category: "member", photo: "/assets/members/leakhena.png" }
+  { name: "NUT CHAMROEUN",      role: "Lead Developer",       category: "dev",    photo: "/assets/members/ROEUN.jpg" },
+  { name: "PHANG PANHA",        role: "Support Developer",    category: "dev",    photo: "/assets/members/NHA.jpg" },
+  { name: "NOU CHEASAMNANG",    role: "Quality Assurance",    category: "qa",     photo: "/assets/members/NANG.jpg" },
+  { name: "TRY KIMHORNG",       role: "UI/UX Designer",       category: "member", photo: "/assets/members/HORNG.png" },
+  { name: "NETH MONGKOLREAKSA", role: "Math Researcher",      category: "member", photo: "/assets/members/RAKSA1.png" },
+  { name: "NY KIMKHEANG",       role: "Documentation",        category: "member", photo: "/assets/members/KHEANG.png" },
+  { name: "NORN SOTHEARITH",    role: "Data & Testing",       category: "member", photo: "/assets/members/RITH.jpg" },
+  { name: "PHAN LEAKHENA",      role: "Presentation & Report",category: "member", photo: "/assets/members/leakhena.png" }
 ];
 
 /* ============================================================
@@ -34,7 +34,7 @@ const ROUTES = {
     view: "about-us",
     nav: "about-us",
     roleFilter: "all",
-    title: "អំពីពួកយើង — Linear System Solver"
+    title: "អំពីគម្រោង — Linear System Solver"
   },
   "/developers": {
     view: "about-us",
@@ -97,8 +97,7 @@ function renderRoute(rawPath, { scroll = true } = {}) {
   const path = normalizePath(rawPath);
   const route = ROUTES[path];
 
-  // Close any open modals when route changes
-  closeAbout(false);
+  // Close any open lightbox when route changes
   closePhotoLightbox();
 
   if (!route) {
@@ -343,34 +342,6 @@ function showView(name, { navKey = name, scroll = true } = {}) {
 }
 
 /* ============================================================
-   ABOUT PROJECT MODAL
-   ============================================================ */
-function openAbout() {
-  const modal = document.getElementById("aboutModal");
-  if (!modal) return;
-  modal.hidden = false;
-  document.body.style.overflow = "hidden";
-  document.querySelectorAll("[data-nav]").forEach(btn => {
-    btn.classList.toggle("is-active", btn.dataset.nav === "about-modal");
-  });
-  updateNavIndicator("about-modal");
-}
-
-function closeAbout(restoreNav = true) {
-  const modal = document.getElementById("aboutModal");
-  if (!modal || modal.hidden) return;
-  modal.hidden = true;
-  document.body.style.overflow = "";
-  if (restoreNav) {
-    const navKey = ACTIVE_VIEW === "not-found" ? null : ACTIVE_VIEW;
-    document.querySelectorAll("[data-nav]").forEach(btn => {
-      btn.classList.toggle("is-active", navKey !== null && btn.dataset.nav === navKey);
-    });
-    updateNavIndicator(navKey);
-  }
-}
-
-/* ============================================================
    THEME (light / dark) — persisted in localStorage
    ============================================================ */
 function applyTheme(theme) {
@@ -454,15 +425,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // About Project modal
-  document.querySelectorAll("[data-open-about]").forEach(btn =>
-    btn.addEventListener("click", openAbout)
-  );
-  document.getElementById("aboutClose").addEventListener("click", () => closeAbout(true));
-  document.getElementById("aboutModal").addEventListener("click", (e) => {
-    if (e.target.id === "aboutModal") closeAbout(true);
-  });
-
   // Photo Lightbox modal
   document.getElementById("photoClose").addEventListener("click", closePhotoLightbox);
   document.getElementById("photoModal").addEventListener("click", (e) => {
@@ -471,7 +433,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      closeAbout(true);
       closePhotoLightbox();
     }
   });

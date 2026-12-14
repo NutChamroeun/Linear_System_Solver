@@ -11,14 +11,14 @@
 - **Live Site**: https://math.chamroeun.site
 
 ## Group 5 Team Members (Class A3 · ITE · RUPP)
-- Nut Chamroeun — Developer
+- Nut Chamroeun — Lead Developer
 - Phang Panha — Support Developer
 - Nou Cheasamnang — Quality Assurance
-- Try Kimhorng — Member
-- Neth Mongkolreaksa — Member
-- Ny Kimkheang — Member
-- Norn Sothearith — Member
-- Phan Leakhena — Member
+- Try Kimhorng — UI/UX Designer
+- Neth Mongkolreaksa — Math Researcher
+- Ny Kimkheang — Documentation
+- Norn Sothearith — Data & Testing
+- Phan Leakhena — Presentation & Report
 
 ## Key Capabilities
 - **Exact Rational Arithmetic**: Solves linear systems up to 8×8 using exact BigInt fractions with live toggle to 3-decimal approximations.

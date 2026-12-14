@@ -107,7 +107,7 @@
           </svg>
           <span>ដោះស្រាយ</span>
         </button>
-        <button class="nav-pill" type="button" data-nav="about-modal" data-open-about>
+        <button class="nav-pill" type="button" data-nav="about-us" data-goto-about-us>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10" />
@@ -115,16 +115,6 @@
             <line x1="12" y1="8" x2="12.01" y2="8" />
           </svg>
           <span>អំពីគម្រោង</span>
-        </button>
-        <button class="nav-pill" type="button" data-nav="about-us" data-goto-about-us>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-            <circle cx="9" cy="7" r="4" />
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-          </svg>
-          <span>អំពីពួកយើង</span>
         </button>
       </nav>
 
@@ -309,11 +299,11 @@
             <div>
               <span class="section-eyebrow" style="margin-bottom:2px;">Group 5 · Class A3 · ITE</span>
               <h3>ស្គាល់សមាជិកក្រុមទាំង <span id="teaserMemberCount">៨</span> រូប</h3>
-              <p>ចូលមើលរូបភាព និងតួនាទីរបស់ក្រុមអភិវឌ្ឍន៍នៅក្នុងទំព័រ អំពីពួកយើង។</p>
+              <p>ចូលមើលគោលបំណងគម្រោង រូបភាព និងតួនាទីរបស់ក្រុមអភិវឌ្ឍន៍នៅក្នុងទំព័រ អំពីគម្រោង។</p>
             </div>
           </div>
           <button class="btn btn-primary" type="button" data-goto-about-us>
-            <span>មើលអំពីពួកយើង</span>
+            <span>មើលអំពីគម្រោង</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
@@ -329,7 +319,7 @@
   </main>
 
   <!-- ============================================================
-     VIEW 3 — ABOUT US (REDESIGNED GROUP PHOTO GALLERY)
+     VIEW 3 — ABOUT PROJECT & TEAM (UNIFIED /about PAGE)
      ============================================================ -->
   <main class="view" data-view="about-us" hidden>
     <div class="wrap about-us-wrap">
@@ -344,11 +334,43 @@
           <span>ត្រឡប់ទៅទំព័រដើម</span>
         </button>
         <div class="solver-title-group">
-          <h1>អំពីពួកយើង ក្រុមទី ៥</h1>
+          <h1>អំពីគម្រោង និងសមាជិកក្រុមទី ៥</h1>
           <p>Royal University of Phnom Penh · Department of ITE · Class A3</p>
         </div>
       </div>
 
+      <!-- PROJECT PLAN & OBJECTIVES -->
+      <section class="page about-plan-card reveal" aria-labelledby="aboutPlanTitle">
+        <div class="page-head">
+          <h2 id="aboutPlanTitle">គោលបំណង និងផែនការគម្រោង (Project Overview)</h2>
+          <span class="result-badge-mode mono">LINEAR ALGEBRA · GROUP 5</span>
+        </div>
+        <p class="about-plan-lead">
+          គម្រោងនេះជាកម្មវិធីគេហទំព័រអប់រំសម្រាប់ដោះស្រាយប្រព័ន្ធសមីការលីនេអ៊ែរ (<strong>Ax = b</strong>) ដោយស្វ័យប្រវត្តិ
+          តាមរយៈវិធីសាស្ត្រ <strong>Gauss–Jordan Elimination (RREF)</strong> ដោយប្រើ <strong>Partial Pivoting</strong>
+          និងការគណនាប្រភាគពិតប្រាកដ (Exact Rational Arithmetic) ដើម្បីកាត់បន្ថយកំហុសលេខទសភាគ។
+        </p>
+        <ul class="about-plan-list">
+          <li><strong>ចម្លើយតែមួយ (Unique Solution)</strong>៖ នៅពេល rank(A) = rank([A|b]) = n ព្រមទាំងផ្ទៀងផ្ទាត់ Ax = b។</li>
+          <li><strong>ចម្លើយច្រើនមិនកំណត់ (Infinite Solutions)</strong>៖ បង្ហាញចំនួនអថេរសេរី និងទម្រង់សមីការប៉ារ៉ាម៉ែត្រច្បាស់លាស់។</li>
+          <li><strong>វិធីសាស្ត្រ Least Squares</strong>៖ នៅពេលប្រព័ន្ធគ្មានចម្លើយពិត កម្មវិធីនឹងដោះស្រាយ Normal Equation
+            <code>AᵀAx̂ = Aᵀb</code> (រួមទាំងករណី AᵀA Singular) និងបង្ហាញ SSE, Residual Norm និងតារាង Residual។
+          </li>
+        </ul>
+        <p class="about-plan-note">
+          រាល់ជំហាននៃ Row Reduction ត្រូវបានរចនាឡើងជា <strong>Interactive Step Explorer</strong> ដើម្បីឲ្យនិស្សិតអាចតាមដាន
+          ម្តងមួយជំហាន ឬមើលទាំងអស់ ព្រមទាំងមានការពន្យល់ពីមូលហេតុនៃប្រមាណវិធីនីមួយៗ។
+        </p>
+        <div class="about-tags">
+          <span class="about-tag">Gauss–Jordan RREF</span>
+          <span class="about-tag">Partial Pivoting</span>
+          <span class="about-tag">Exact Fractions</span>
+          <span class="about-tag">Least Squares</span>
+          <span class="about-tag">Linear Algebra</span>
+        </div>
+      </section>
+
+      <!-- GROUP 5 TEAM SECTION -->
       <section class="about-hero">
         <div class="about-hero-glow" aria-hidden="true"></div>
         <div class="about-hero-content">
@@ -508,42 +530,6 @@
       <footer>ការអនុវត្តនៃសមីការលីនេអ៊ែរ និងវិធីសាស្ត្រ Least Square · © 2026 Group 5 · A3 · ITE</footer>
     </div>
   </main>
-
-  <!-- ============================================================
-     ABOUT MODAL
-     ============================================================ -->
-  <div class="modal-backdrop" id="aboutModal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
-      <button class="btn btn-ghost btn-sm modal-close" id="aboutClose" type="button" aria-label="បិទ">✕</button>
-      <span class="eyebrow-sm">About this project</span>
-      <h3 id="aboutTitle">គោលបំណងគម្រោង</h3>
-      <p>
-        គម្រោងនេះជាកម្មវិធីគេហទំព័រអប់រំសម្រាប់ដោះស្រាយប្រព័ន្ធសមីការលីនេអ៊ែរ (<strong>Ax = b</strong>) ដោយស្វ័យប្រវត្តិ
-        តាមរយៈវិធីសាស្ត្រ <strong>Gauss Jordan Elimination (RREF)</strong> ដោយប្រើ <strong>Partial Pivoting</strong>
-        និងការគណនាប្រភាគពិតប្រាកដ (Exact Rational Arithmetic) ដើម្បីកាត់បន្ថយកំហុសលេខទសភាគ។
-      </p>
-      <ul>
-        <li><strong>ចម្លើយតែមួយ (Unique Solution)</strong>៖ នៅពេល rank(A) = rank([A|b]) = n ព្រមទាំងផ្ទៀងផ្ទាត់ Ax = b។
-        </li>
-        <li><strong>ចម្លើយច្រើនមិនកំណត់ (Infinite Solutions)</strong>៖ បង្ហាញចំនួនអថេរសេរី
-          និងទម្រង់សមីការប៉ារ៉ាម៉ែត្រច្បាស់លាស់។</li>
-        <li><strong>វិធីសាស្ត្រ Least Squares</strong>៖ នៅពេលប្រព័ន្ធគ្មានចម្លើយពិត កម្មវិធីនឹងដោះស្រាយ Normal Equation
-          <code>AᵀAx̂ = Aᵀb</code> (រួមទាំងករណី AᵀA Singular) និងបង្ហាញ SSE, Residual Norm និងតារាង Residual។
-        </li>
-      </ul>
-      <p>
-        រាល់ជំហាននៃ Row Reduction ត្រូវបានរចនាឡើងជា <strong>Interactive Step Explorer</strong> ដើម្បីឲ្យនិស្សិតអាចតាមដាន
-        ម្តងមួយជំហាន ឬមើលទាំងអស់ ព្រមទាំងមានការពន្យល់ពីមូលហេតុនៃប្រមាណវិធីនីមួយៗ។
-      </p>
-      <div class="about-tags">
-        <span class="about-tag">Gauss Jordan RREF</span>
-        <span class="about-tag">Partial Pivoting</span>
-        <span class="about-tag">Exact Fractions</span>
-        <span class="about-tag">Least Squares</span>
-        <span class="about-tag">Linear Algebra</span>
-      </div>
-    </div>
-  </div>
 
   <!-- ============================================================
      PHOTO LIGHTBOX MODAL (for viewing group member photos)
