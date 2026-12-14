@@ -1,0 +1,26 @@
+# Linear System Solver — math.chamroeun.site
+
+> An interactive, educational web application for solving systems of linear equations (Ax = b) using Gauss–Jordan Elimination (RREF) with partial pivoting, exact rational arithmetic (BigInt fractions), and Least Squares normal equations (AᵀAx̂ = Aᵀb).
+
+## Creator & Lead Developer
+- **Name**: Nut Chamroeun
+- **Role**: Developer (Group 5 · Class A3 · Department of Information Technology Engineering (ITE), Royal University of Phnom Penh (RUPP))
+- **Portfolio**: https://chamroeun.site
+- **GitHub**: https://github.com/NutChamroeun
+- **Project Repository**: https://github.com/NutChamroeun/Linear_System_Solver
+- **Live Site**: https://math.chamroeun.site
+
+## Group 5 Team Members (Class A3 · ITE · RUPP)
+- Nut Chamroeun — Developer
+- Phang Panha — Support Developer
+- Nou Cheasamnang — Quality Assurance
+- Try Kimhorng — Member
+- Neth Mongkolreaksa — Member
+- Ny Kimkheang — Member
+- Norn Sothearith — Member
+- Phan Leakhena — Member
+
+## Key Capabilities
+- **Exact Rational Arithmetic**: Solves linear systems up to 8×8 using exact BigInt fractions with live toggle to 3-decimal approximations.
+- **Automatic Classification**: Detects Unique Solution (`rank(A) = n`), Infinite Solutions (`rank(A) < n`, with parametric equations and free variables), and Inconsistent systems (automatically computes Least Squares solutions via `AᵀAx̂ = Aᵀb`, including rank-deficient/singular `AᵀA` cases).
+- **Educational Step-by-Step Explorer**: Interactive Gauss–Jordan row-reduction player with Khmer explanations, pivot/changed cell highlights, matrix diagnostics (`Rank(A)`, `Rank([A|b])`, `det(A)`), exact `Ax = b` verification, and residual analysis (`SSE`, `‖b − Ax̂‖`).
